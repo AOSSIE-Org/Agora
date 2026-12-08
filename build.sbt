@@ -41,6 +41,7 @@ lazy val core = (project in file("modules/core"))
 
 lazy val cli = (project in file("modules/cli"))
   .configs(Testing.configs *)
+  .enablePlugins(GatlingPlugin)
   .settings(Testing.settings *)
   .dependsOn(
     core
@@ -48,9 +49,18 @@ lazy val cli = (project in file("modules/cli"))
   .settings(
     commonSettings,
     crossScalaVersions := supportedScalaVersions,
-    name := "cli"
+    name := "cli",
+    dependencyOverrides += "com.github.scopt" %% "scopt" % "3.7.1",
+    dependencyOverrides ++= Seq(
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.17.0",
+      "com.fasterxml.jackson.core" % "jackson-databind" % "2.17.0",
+      "com.fasterxml.jackson.core" % "jackson-annotations" % "2.17.0"
+    ),
+    libraryDependencies ++= Seq(
+      "io.gatling" % "gatling-test-framework" % "3.10.5" % Test,
+      "io.gatling.highcharts" % "gatling-charts-highcharts" % "3.10.5" % Test
+    )
   )
-
 lazy val commonSettings = Seq(
   scalafmtOnCompile := true,
   semanticdbEnabled := true,
