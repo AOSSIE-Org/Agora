@@ -78,7 +78,7 @@ lazy val commonSettings = Seq(
       case Some((2, 13)) => Seq(
         "com.fasterxml.jackson.core" % "jackson-databind" % "2.9.0",
         "com.github.scopt" %% "scopt" % "4.1.0",
-        "org.specs2" %% "specs2-core" % "4.20.6" % "test,verification-test,bench",
+        "org.specs2" %% "specs2-core" % "4.20.6" % "test,verification-test",
         "com.lihaoyi" %% "ammonite-ops" % "2.4.1",
         "ch.qos.logback" % "logback-classic" % "1.2.11",
         "com.typesafe.scala-logging" %% "scala-logging" % "3.9.5",
@@ -89,7 +89,7 @@ lazy val commonSettings = Seq(
       case Some((3, 4)) => Seq(
         "com.fasterxml.jackson.core" % "jackson-databind" % "2.9.0",
         "com.github.scopt" %% "scopt" % "4.1.0",
-        "org.specs2" %% "specs2-core" % "4.20.6" % "test,verification-test,bench",
+        "org.specs2" %% "specs2-core" % "4.20.6" % "test,verification-test",
         ("com.lihaoyi" %% "ammonite-ops" % "2.4.1").cross(CrossVersion.for3Use2_13),
         "ch.qos.logback" % "logback-classic" % "1.2.11",
         "com.typesafe.scala-logging" %% "scala-logging" % "3.9.5",
