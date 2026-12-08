@@ -1,27 +1,20 @@
+
 import sbt.Keys._
 import sbt._
 
 object Testing {
 
   val VerificationTest = config("verification-test") extend Test
-  val PerformanceTest = config("bench") extend Test
 
-  val configs = Seq(VerificationTest, PerformanceTest)
+  val configs = Seq(VerificationTest)
 
   private lazy val VerificationTestSettings =
     inConfig(VerificationTest)(Defaults.testSettings) ++
-    Seq(
-      fork in VerificationTest := false,
-      parallelExecution in VerificationTest := false,
-      scalaSource in VerificationTest := baseDirectory.value / "modules/cli/src/test/scala/org/aossie/agora")
-
-  private lazy val performanceTestSettings =
-    inConfig(PerformanceTest)(Defaults.testSettings) ++
-    Seq(
-      fork in PerformanceTest := false,
-      parallelExecution in PerformanceTest := false,
-      scalaSource in PerformanceTest := baseDirectory.value / "modules/cli/src/test/scala/org/aossie/agora/performance")
-  
+      Seq(
+        fork in VerificationTest := false,
+        parallelExecution in VerificationTest := false,
+        scalaSource in VerificationTest := baseDirectory.value / "modules/cli/src/test/scala/org/aossie/agora"
+      )
 
   lazy val testAllQuick = TaskKey[Unit]("test-all-quick")
 
@@ -36,12 +29,10 @@ object Testing {
   lazy val testAllSettings = Seq(
     testAll := (),
     testAll := {(test in VerificationTest).value},
-    testAll := {(test in PerformanceTest).value},
     testAll := {(test in Test).value}
   )
 
   lazy val settings = VerificationTestSettings ++
-                      performanceTestSettings ++
-                      testAllQuickSettings ++
-                      testAllSettings
+    testAllQuickSettings ++
+    testAllSettings
 }
